@@ -10,8 +10,10 @@ module.exports = {
     new ModuleFederationPlugin({
       name: "cart",
       filename: "remoteEntry.js",
-      exposes: { "./CartShow": "./src/index.js" },
-      shared: ["faker"],
+      exposes: { "./CartShow": "./src/bootstrap.js" },
+      shared: {
+        faker: { singleton: true },
+      },
     }),
     new HTMLWebpackPlugin({
       template: "./public/index.html",
